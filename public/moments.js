@@ -44,7 +44,7 @@ export async function fly(button) {
   if (!p || !motion()) return;
   await p.animate([{ transform: "none", opacity: 1 }, { transform: "translate(4px,3px) rotate(-8deg)", opacity: 1, offset: 0.2 }, { transform: "translate(-70px,-46px) rotate(14deg) scale(.5)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.5,0,.75,0)" }).finished.catch(() => {});
 }
-const COLORS = ["#E0246E", "#FFC93C", "#12A5B0", "#7048E8", "#2F9E44"];
+const COLORS = ["#E8558A", "#F2BE4E", "#F9A8C4", "#CDB9F2", "#FFFFFF"];
 // Eid confetti over everything, dialogs included.
 export function party(n = 70) {
   if (!motion() || document.hidden) return;

@@ -38,21 +38,25 @@ export function wells(count) {
   }
   return { size, spots: out };
 }
-const GEMS = ["#E0246E", "#12A5B0", "#FFFFFF", "#7048E8", "#2F9E44", "#FF7A1A"], WELLS = ["#FFC2D9", "#BDEFF3", "#FFE58A", "#D6C8FF", "#C4F0C5"];
+const GEMS = ["#FFFFFF", "#E8558A", "#FFFFFF", "#F9A8C4", "#FFFFFF", "#B79CED"], WELLS = ["#FFE0EA", "#FFF0CC", "#F0E6FF", "#FFD3E1", "#E3F6EC"];
 const spark = (x, y, r, c) => `<path class='tw t${c}' d='M${x} ${y - r}q${r * 0.15} ${r * 0.85} ${r} ${r}-${r * 0.85} ${r * 0.15}-${r} ${r}-${r * 0.15}-${r * 0.85}-${r}-${r} ${r * 0.85}-${r * 0.15} ${r}-${r}' fill='#fff'/>`;
 // Scalloped gold rim set with gems, a paper lace doily, and candy-coloured wells.
 export function plate(count) {
   const { size, spots } = wells(count);
   return `<defs><radialGradient id='br' cx='.36' cy='.28' r='.85'><stop offset='0' stop-color='#FFF0B3'/><stop offset='.5' stop-color='#FFC93C'/><stop offset='1' stop-color='#E08A00'/></radialGradient></defs>
-<circle cx='254' cy='260' r='236' fill='#2B1470' opacity='.4'/>${ring(24, (a) => `<circle cx='250' cy='29' r='27' fill='#D98200' transform='rotate(${a} 250 250)'/>`)}${ring(24, (a) => `<circle cx='250' cy='30' r='23' fill='#FFD75E' transform='rotate(${a} 250 250)'/>`)}<circle cx='250' cy='250' r='222' fill='url(#br)'/>
+<circle cx='254' cy='260' r='236' fill='#A83A66' opacity='.3'/>${ring(24, (a) => `<circle cx='250' cy='29' r='27' fill='#D98200' transform='rotate(${a} 250 250)'/>`)}${ring(24, (a) => `<circle cx='250' cy='30' r='23' fill='#FFD75E' transform='rotate(${a} 250 250)'/>`)}<circle cx='250' cy='250' r='222' fill='url(#br)'/>
 ${Array.from({ length: 24 }, (_, i) => `<circle class='gem t${i % 3}' cx='250' cy='31' r='9' fill='${GEMS[i % 6]}' stroke='#fff' stroke-width='2.5' transform='rotate(${i * 15} 250 250)'/>`).join("")}
 ${ring(36, (a) => `<circle cx='250' cy='58' r='15' fill='#fff' transform='rotate(${a} 250 250)'/><circle cx='250' cy='57' r='5' fill='#FFC93C' transform='rotate(${a} 250 250)'/>`)}<circle cx='250' cy='250' r='190' fill='#fff'/><circle cx='250' cy='250' r='181' fill='none' stroke='#FF9EC0' stroke-width='3' stroke-dasharray='1 9' stroke-linecap='round'/>
 ${spots.map(([x, y], i) => `<g transform='translate(${x.toFixed(1)} ${y.toFixed(1)})'><circle r='${size * 0.45}' fill='${WELLS[i % 5]}'/><circle r='${size * 0.38}' fill='none' stroke='#fff' stroke-width='2' stroke-dasharray='5 4'/></g>`).join("")}
+<g transform='translate(250 462)'><path d='M-6 6L-46 58l22-6 8 16L4 12zM6 6l40 52-22-6-8 16L-4 12z' transform='scale(.62)' fill='#D63C78'/><path d='M0 0Q-58-46-66-10-70 34 0 8 70 34 66-10 58-46 0 0z' fill='#F27BA5' stroke='#D63C78' stroke-width='2.500'/><path d='M-8 2q-28-20-46-14M8 2q28-20 46-14' stroke='#FFD9E6' stroke-width='4' fill='none' stroke-linecap='round'/><ellipse cy='3' rx='13' ry='12' fill='#E8558A' stroke='#D63C78' stroke-width='2.500'/><circle cy='3' r='5' fill='#fff'/></g>
 ${spark(105, 92, 20, 0)}${spark(405, 118, 15, 1)}${spark(388, 402, 20, 2)}${spark(92, 372, 14, 1)}`;
 }
-const FLAGS = ["#E0246E", "#FFC93C", "#7048E8", "#2F9E44", "#FF7A1A"];
-export const garland = () => `<svg viewBox='0 0 200 62' aria-hidden='true'><path d='M0 4q100 34 200 0' fill='none' stroke='#4B1238' stroke-width='2'/>${FLAGS.map((c, i) => { const x = 20 + i * 40, t = x / 200, y = 4 + 68 * t * (1 - t); return `<g transform='translate(${x} ${y.toFixed(1)})'><path class='flag t${i % 3}' d='M-14-1h28L0 28z' fill='${c}'/></g>`; }).join("")}</svg>`;
+const FLAGS = ["#E8558A", "#F7D27A", "#F9A8C4", "#CDB9F2", "#A9DEC3"];
+export const garland = () => `<svg viewBox='0 0 200 62' aria-hidden='true'><path d='M0 4q100 34 200 0' fill='none' stroke='#C98A1B' stroke-width='2'/>${FLAGS.map((c, i) => { const x = 20 + i * 40, t = x / 200, y = 4 + 68 * t * (1 - t); return `<g transform='translate(${x} ${y.toFixed(1)})'><path class='flag t${i % 3}' d='M-14-1h28L0 28z' fill='${c}'/><circle class='flag t${i % 3}' cx='0' cy='9' r='3.500' fill='#fff'/></g>`; }).join("")}</svg>`;
 export const balloon = (c) => `<svg viewBox='0 0 40 84' aria-hidden='true'><path d='M20 46q-6 9 0 18t0 18' stroke='#4B1238' stroke-width='1.2' fill='none'/><path d='M20 43l-4 6h8z' fill='${c}'/><ellipse cx='20' cy='23' rx='17' ry='21' fill='${c}'/><path d='M11 17q2-7 7-8' stroke='#fff' stroke-width='3' fill='none' stroke-linecap='round'/></svg>`;
+export const lantern = (c) => `<svg viewBox='0 0 60 120' aria-hidden='true'><path d='M30 0v24' stroke='#C98A1B' stroke-width='2'/><circle cx='30' cy='27' r='5' fill='none' stroke='#C98A1B' stroke-width='2.500'/><path d='M14 44q2-13 16-13t16 13z' fill='#F2BE4E'/><path d='M12 44h36l6 24-8 24H14L6 68z' fill='${c}'/><path class='gem' d='M22 50h16l4 18-4 18H22l-4-18z' fill='#FFF6D6'/><path d='M30 58l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z' fill='#F2BE4E'/><path d='M12 92h36l-4 8H16z' fill='#F2BE4E'/><path d='M30 100v8M24 108h12l-2 11H26z' stroke='#C98A1B' fill='${c}'/></svg>`;
+const PETAL = ["<path d='M20 4q15 12 0 32Q5 16 20 4z' fill='#F9A8C4'/>", "<path d='M20 34L6 19a8 8 0 0 1 14-10 8 8 0 0 1 14 10z' fill='#F48FB1'/>", "<path d='M20 3l4 13 13 4-13 4-4 13-4-13-13-4 13-4z' fill='#F2BE4E'/>", "<path d='M20 18Q5 4 4 15q0 13 16 6 16 7 16-6-1-11-16 3zM19 21L10 34l6-1 4-8 4 8 6 1-9-13z' fill='#E8558A'/>"];
+export const petals = Array.from({ length: 12 }, (_, i) => `<svg viewBox='0 0 40 40'>${PETAL[i % 4]}</svg>`).join("");
 export const moon = `<svg viewBox='0 0 80 92' aria-hidden='true'><path d='M40 0v14' stroke='#4B1238' stroke-width='2'/><path d='M50 16a30 30 0 1 0 16 50 25 25 0 1 1-16-50' fill='#FFC93C' stroke='#E08A00' stroke-width='2'/><path d='M53 32l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z' fill='#fff'/></svg>`;
 export function traySvg(items, attrs = "") {
   const { size, spots } = wells(items.length);

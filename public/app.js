@@ -1,4 +1,4 @@
-import { BOX, EMBLEM, GIFTS, RIBBON, giftName, balloon, garland, giftSvg, moon, plate, wells } from "/art.js";
+import { BOX, EMBLEM, GIFTS, RIBBON, giftName, balloon, garland, giftSvg, lantern, moon, petals, plate, wells } from "/art.js";
 import { COPY, PLANE, burst, copy, digits, fly, motion, party } from "/moments.js";
 
 const app = document.getElementById("app");
@@ -6,6 +6,23 @@ const HOURS = { 7: "7 الصبح", 13: "1 الظهر", 16: "4 العصر", 20: "
 let skew = 0, clocks = [];
 const now = () => Date.now() + skew;
 document.getElementById("bunting").innerHTML = garland().repeat(12);
+document.getElementById("petals").innerHTML = petals;
+
+// ---- Song: tries to start at once; browsers that forbid that start it on the first tap. ----
+const song = document.getElementById("song"), soundBtn = document.getElementById("sound");
+const quiet = { get on() { try { return localStorage.getItem("quiet") === "1"; } catch { return false; } }, set(v) { try { localStorage.setItem("quiet", v ? "1" : "0"); } catch {} } };
+const showSound = () => { const on = !song.paused; soundBtn.setAttribute("aria-pressed", on); soundBtn.textContent = on ? "أوقف اللحن" : "شغّل اللحن"; };
+const playSong = () => { song.volume = 0.55; return song.play().then(() => true, () => false); };
+song.onplay = song.onpause = showSound;
+soundBtn.onclick = () => { if (song.paused) { quiet.set(false); playSong(); } else { quiet.set(true); song.pause(); } };
+if (!quiet.on) {
+  const first = (e) => { if (e.target.closest?.("#sound")) return stop(); if (!quiet.on && song.paused) playSong().then((ok) => ok && stop()); };
+  const stop = () => ["pointerup", "keydown"].forEach((n) => removeEventListener(n, first, true));
+  ["pointerup", "keydown"].forEach((n) => addEventListener(n, first, true));
+  playSong().then((ok) => ok && stop());
+}
+let resume = false;
+document.addEventListener("visibilitychange", () => { if (document.hidden) { resume = !song.paused; song.pause(); } else if (resume) playSong(); });
 
 // ---- Helpers. User text only ever goes in through text nodes. ----
 function el(tag, props = {}, ...kids) {
@@ -71,10 +88,10 @@ setInterval(() => clocks.forEach((c) => c.tick()), 1000);
 let partied = false;
 function eidTimer(eid) {
   const box = el("section", { class: "eid", "aria-label": "مؤقت العيد" });
-  const sky = el("div", { class: "sky", "aria-hidden": "true", art: ["#E0246E", "#FF7A1A", "#7048E8", "#2F9E44", "#FFC93C"].map(balloon).join("") }), hang = el("div", { class: "moon", "aria-hidden": "true", art: moon });
-  const celebrate = () => box.replaceChildren(sky, hang, el("div", { class: "now" }, "عيدكم مبارك"), el("p", {}, "كل عام وأنتم بخير"));
+  const sky = el("div", { class: "sky", "aria-hidden": "true", art: ["#E8558A", "#F2BE4E", "#CDB9F2", "#F9A8C4", "#A9DEC3"].map(balloon).join("") }), lamps = el("div", { class: "lamps", "aria-hidden": "true", art: lantern("#F27BA5") + lantern("#B79CED") }), hang = el("div", { class: "moon", "aria-hidden": "true", art: moon });
+  const celebrate = () => box.replaceChildren(sky, lamps, hang, el("div", { class: "now" }, "عيدكم مبارك"), el("p", {}, "كل عام وأنتم بخير"));
   if (now() >= eid) { celebrate(); if (!partied) { partied = true; setTimeout(party, 500); } }
-  else box.append(sky, hang, el("p", {}, "باقي على العيد"), clock(eid, () => queueMicrotask(() => { celebrate(); party(120); })));
+  else box.append(sky, lamps, hang, el("p", {}, "باقي على العيد"), clock(eid, () => queueMicrotask(() => { celebrate(); party(120); })));
   return box;
 }
 
@@ -127,7 +144,7 @@ async function home() {
     el("fieldset", {}, el("legend", {}, "متى تنفتح يوم العيد؟"), el("div", { class: "hours" }, Object.entries(HOURS).map(([h, t]) => el("label", {}, el("input", { type: "radio", name: "hour", value: h, checked: h === "7" }), t)))),
     hp(), err, go);
   const mine = Object.entries(memory.all());
-  render("two", eidTimer(eid), el("div", { class: "rug" }, tray(demo, { drop: "all" })),
+  render("two", eidTimer(eid), el("div", { class: "rug" }, el("div", { class: "lace top" }), tray(demo, { drop: "all" })),
     el("section", { class: "panel" }, el("h1", {}, "افتح صينيتك، وأهلك يملونها للعيد"),
       el("p", { class: "lead" }, "كل واحد يحط لك حلاوة أو هدية يصممها، ومعها كلمة وصورة، وما ينفتح شي إلا يوم العيد."),
       mine.length > 0 && el("div", { class: "links" }, mine.map(([s, v]) => el("a", { class: "link", href: "/t/" + s }, "صينية " + v.name))), form,
@@ -150,7 +167,7 @@ async function view(slug, drop) {
     mine && el("button", { type: "button", class: "link", onclick: (e) => { e.target.closest("dialog").close(); tap(it); } }, t.open ? "اقرأ" : "خيارات")))) : el("p", {}, "الصينية فاضية. حط أول حبة."));
   const shareBtn = el("button", { type: "button", class: "btn", onclick: () => share(slug, saved.key, t.name) }, t.open ? "شارك صينيتك" : "أرسل الرابط لأهلك");
   const addBtn = el("button", { type: "button", class: "btn", onclick: () => add(slug, t) }, `حط شي لـ${t.name}`);
-  render("two", eidTimer(t.eid), el("div", { class: "rug" }, tray(t.items, { tap, ready: t.open && mine, drop })),
+  render("two", eidTimer(t.eid), el("div", { class: "rug" }, el("div", { class: "lace top" }), tray(t.items, { tap, ready: t.open && mine, drop })),
     el("section", { class: "panel" }, el("h1", {}, "صينية " + t.name), el("p", { class: "lead" }, count(t.items.length)), status,
       mine ? shareBtn : addBtn,
       el("div", { class: "links" }, el("button", { type: "button", class: "link", onclick: list }, "مين حط؟"),

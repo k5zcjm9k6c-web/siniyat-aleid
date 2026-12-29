@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صينية العيد</title>
 <meta name="description" content="أهلك وأصحابك يحطون لك حلاوة العيد ومعها كلمة، وتنفتح كلها يوم العيد.">
-<meta name="theme-color" content="#7FDCEB">
+<meta name="theme-color" content="#FFE4ED">
 <meta property="og:title" content="صينية العيد: حط لي عيديتي">
 <meta property="og:description" content="اختر حلاوة واكتب كلمة، وتنفتح يوم العيد.">
 <meta property="og:type" content="website">
@@ -17,11 +17,13 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div id="petals" aria-hidden="true"></div>
 <div id="bunting" aria-hidden="true"></div>
-<header><a href="/" class="brand">صينية العيد</a><button type="button" class="link" id="how">كيف؟</button></header>
+<header><a href="/" class="brand">صينية العيد</a><span class="tools"><button type="button" class="link" id="sound" aria-pressed="false">شغّل اللحن</button><button type="button" class="link" id="how">كيف؟</button></span></header>
 <main id="app" aria-live="off"></main>
 <div id="toast" role="status"></div>
 <noscript><p>شغّل JavaScript في متصفحك عشان تنفتح الصينية.</p></noscript>
+<audio id="song" src="/eid.mp3" loop preload="auto"></audio>
 <script type="module" src="/app.js"></script>
 </body>
 </html>

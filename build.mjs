@@ -13,7 +13,7 @@ for (const s of ["arabic", "latin"]) {
 }
 const gifts = ["maamoul", "envelope", "candy", "jasmine", "coffee", "bakhoor", "candy"];
 const tray = traySvg(gifts, "x='330' y='45' width='540' height='540'");
-const og = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='1200' height='630' fill='#7FDCEB'/><rect y='130' width='1200' height='370' fill='#6741D9'/><rect y='130' width='1200' height='34' fill='#E0246E'/><rect y='466' width='1200' height='34' fill='#E0246E'/>${tray}</svg>`;
+const og = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='1200' height='630' fill='#FFE4ED'/><rect y='130' width='1200' height='370' fill='#FFB3CC'/><rect y='130' width='1200' height='34' fill='#E8558A'/><rect y='466' width='1200' height='34' fill='#E8558A'/>${tray}</svg>`;
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
 
 // Point the share image at whichever Netlify site this is built for.
